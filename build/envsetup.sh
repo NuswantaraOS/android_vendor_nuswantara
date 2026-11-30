@@ -70,8 +70,8 @@ alias bib=breakfast
 function eat()
 {
     if [ "$OUT" ] ; then
-        ZIPPATH=`ls -tr "$OUT"/lineage-*.zip | tail -1`
-        if [ ! -f $ZIPPATH ] ; then
+        ZIPPATH=$(ls -tr "$OUT"/NuswantaraOS-*.zip "$OUT"/lineage-*.zip 2>/dev/null | tail -1)
+        if [ ! -f "$ZIPPATH" ] ; then
             echo "Nothing to eat"
             return 1
         fi

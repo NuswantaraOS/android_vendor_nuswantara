@@ -1,26 +1,20 @@
-LineageOS
-===========
+NuswantaraOS Vendor Tree
+========================
 
-Getting started
----------------
+This repository provides the NuswantaraOS vendor configuration, build rules, overlays, and branding on top of the LineageOS 24.0 (`android-17.0.0_r1`) base.
 
-Please see the [LineageOS Wiki](https://wiki.lineageos.org/) for building instructions, by device.
+It is intentionally checked out at `vendor/lineage` by [`NuswantaraOS/android_manifest`](https://github.com/NuswantaraOS/android_manifest) so that existing LineageOS 24.0 device trees, Soong rules, and release configs work without modification.
 
+Build Targets
+-------------
+```bash
+source build/envsetup.sh
+breakfast <device>
+mka nuswantara   # aliases: mka bacon, mka nad
+```
 
-Submitting patches
-------------------
-Patches are always welcome! Please submit your patches via LineageOS Gerrit!
-
-Simply follow our guide on [how to submit patches](https://wiki.lineageos.org/submitting-patch-howto.html).
-
-To view the status of your and others' patches, visit [LineageOS Gerrit Code Review](https://review.lineageos.org/).
-
-
-Buildbot
---------
-
-All supported devices are built weekly and periodically as changes are committed to ensure the source trees remain buildable.
-
-You can view the current build statuses at [LineageOS Buildkite](https://buildkite.com/lineageos).
-
-Builds produced weekly by the buildbot can be downloaded from [LineageOS downloads](https://download.lineageos.org/).
+Customizable Build Flags
+------------------------
+* `NUSWANTARA_BUILD_TYPE` — `OFFICIAL`, `UNOFFICIAL` (default), `BETA`, `NIGHTLY`, `RELEASE`
+* `NUSWANTARA_CODENAME` — release codename (default: `Majapahit`)
+* `NUSWANTARA_MAINTAINER` — maintainer display name (default: `Community`)
